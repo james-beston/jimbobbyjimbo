@@ -1,6 +1,11 @@
 import createMDX from '@next/mdx';
 import type { NextConfig } from 'next';
 
+/** @type {import('rehype-pretty-code').Options} */
+const options = {
+  theme: 'dracula',
+};
+
 const nextConfig: NextConfig = {
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   cacheComponents: true,
@@ -21,11 +26,11 @@ const withMDX = createMDX({
     remarkPlugins: [
       'remark-parse',
       'remark-frontmatter',
+      'remark-mdx-frontmatter',
       'remark-gfm',
-      '@sugar-high/remark',
       ['remark-rehype', { allowDangerousHtml: true }],
     ],
-    rehypePlugins: ['rehype-stringify'],
+    rehypePlugins: [['rehype-pretty-code', options], 'rehype-stringify'],
   },
 });
 

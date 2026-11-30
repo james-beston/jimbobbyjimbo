@@ -1,9 +1,12 @@
 import { getPostSlugs } from 'lib/utils';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
 export async function ArticleFrame({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const { default: Post } = await import(`@/markdown/articles/${slug}.mdx`);
+  const { default: Post, frontmatter } = await import(`@/markdown/articles/${slug}/index.mdx`);
+
+  const { default: image } = await import(`@/markdown/articles/${slug}/${frontmatter.hero}`);
 
   const slugs = getPostSlugs();
 
@@ -12,7 +15,9 @@ export async function ArticleFrame({ params }: { params: Promise<{ slug: string 
   }
   return (
     <main className="mx-4 min-h-full max-w-7xl md:mx-auto">
-      <div className="prose prose-zinc md:prose-lg lg:prose-xl dark:prose-invert prose-headings:font-sans prose-headings:font-semibold prose-p:font-serif">
+      <div className="mt-4 space-y-6 lg:mt-8 lg:space-y-8">
+        <h1 className="font-serif text-5xl font-black text-pretty">{frontmatter.title}</h1>
+        <Image src={image} alt={frontmatter.alt} />
         <Post />
       </div>
     </main>
