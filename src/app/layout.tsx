@@ -3,9 +3,9 @@ import '@/styles/main.css';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 
-const ibmPlexSans = localFont({
-  src: './fonts/ibm-plex-sans.woff2',
-  variable: '--font-ibm-plex-sans',
+const publicSans = localFont({
+  src: './fonts/public-sans.woff2',
+  variable: '--font-public-sans',
   display: 'swap',
 });
 
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${newsreader.variable} ${firaCode.variable} antialiased`}
+      className={`${publicSans.variable} ${newsreader.variable} ${firaCode.variable} antialiased`}
     >
       <body className="bg-zinc-100 text-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
         <div className="flex min-h-screen flex-col justify-between">

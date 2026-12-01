@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 @theme inline {
-  --font-sans: var(--font-ibm-plex-sans);
+  --font-sans: var(--font-public-sans);
   --font-serif: var(--font-newsreader);
   --font-mono: var(--font-fira-code);
   --text-base: clamp(1rem, 0.8977rem + 0.4545vw, 1.25rem);

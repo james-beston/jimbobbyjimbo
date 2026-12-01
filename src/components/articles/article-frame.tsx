@@ -14,7 +14,7 @@ export async function ArticleFrame({ params }: { params: Promise<{ slug: string 
     notFound();
   }
   return (
-    <main className="mx-4 min-h-full max-w-7xl md:mx-auto">
+    <main className="mx-4 min-h-full max-w-7xl lg:mx-6 xl:mx-auto">
       <div className="mt-4 space-y-6 lg:mt-8 lg:space-y-8">
         <h1 className="font-serif text-5xl font-black text-pretty">{frontmatter.title}</h1>
         <Image src={image} alt={frontmatter.alt} />
