@@ -18,11 +18,13 @@
         "name": "next",
       },
     ],
-    "baseUrl": "src/",
     "paths": {
-      "@/styles/*": ["styles/*"],
-      "@/components/*": ["components/*"],
-      "@/markdown/*": ["markdown/*"],
+      "@/src": ["./src/*"],
+      "@/app": ["./src/app/*"],
+      "@/lib/*": ["./src/lib/*"],
+      "@/styles/*": ["./src/styles/*"],
+      "@/components/*": ["./src/components/*"],
+      "@/markdown/*": ["./src/markdown/*"],
     },
   },
   "include": [

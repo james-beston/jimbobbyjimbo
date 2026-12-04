@@ -1,3 +1,4 @@
+import { Footer } from '@/components/global/footer';
 import { NavBar } from '@/components/global/navbar';
 import '@/styles/main.css';
 import type { Metadata } from 'next';
@@ -33,10 +34,10 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       className={`${publicSans.variable} ${newsreader.variable} ${firaCode.variable} antialiased`}
     >
       <body className="bg-zinc-100 text-zinc-800 dark:bg-zinc-900 dark:text-zinc-100">
-        <div className="flex min-h-screen flex-col justify-between">
+        <div className="flex min-h-screen flex-col justify-between gap-y-6">
           <NavBar />
           {children}
-          <p>Footer goes here</p>
+          <Footer />
         </div>
       </body>
     </html>

@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  agentRules: false,
   turbopack: {
     rules: {
       '*.css': {
@@ -27,18 +28,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 const withMDX = createMDX({
   options: {
-    remarkPlugins: [
-      'remark-parse',
-      'remark-frontmatter',
-      'remark-mdx-frontmatter',
-      'remark-gfm',
-      ['remark-rehype', { allowDangerousHtml: true }],
-    ],
-    rehypePlugins: [['rehype-pretty-code', options], 'rehype-stringify'],
+    remarkPlugins: ['remark-frontmatter', 'remark-mdx-frontmatter', 'remark-gfm'],
+    rehypePlugins: [['rehype-pretty-code', options]],
   },
 });
 

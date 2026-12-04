@@ -1,10 +1,9 @@
 import { ArticleFrame } from '@/components/articles/article-frame';
-import { getPostSlugs } from 'lib/utils';
+import { getArticleSlugs } from '@/lib/utils';
 import { Suspense } from 'react';
 
 export function generateStaticParams() {
-  const slugs = getPostSlugs();
-  return slugs.map((slug) => ({ slug }));
+  return getArticleSlugs().map((slug) => ({ slug }));
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {

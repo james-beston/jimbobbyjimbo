@@ -14,7 +14,7 @@ export default function HomePage() {
           </p>
         </div>
       </div>
-      <div className="absolute inset-0 z-0 h-full w-full bg-black/75 mix-blend-multiply not-dark:hidden" />
+      <div className="absolute inset-0 -z-5 h-full w-full bg-black/75 mix-blend-multiply not-dark:hidden" />
       <video
         className="absolute inset-0 -z-10 h-full w-full object-cover object-center motion-reduce:hidden"
         autoPlay

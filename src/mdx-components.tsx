@@ -93,7 +93,7 @@ const components: MDXComponents = {
   ),
   hr: () => <hr className="mx-2 my-6 border-zinc-300 lg:mx-4 lg:my-8 dark:border-zinc-700" />,
   section: ({ children }) => (
-    <section className="group border-t border-zinc-400 px-4 pt-8 whitespace-nowrap dark:border-zinc-700">
+    <section className="group border-t border-zinc-400 px-4 pt-8 dark:border-zinc-700">
       {children}
     </section>
   ),

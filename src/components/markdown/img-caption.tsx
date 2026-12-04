@@ -17,8 +17,7 @@ export function ImageCaption({
           alt={alt ?? ''}
           fill={true}
           sizes="(max-width: 1280px) 100vw"
-          objectFit="cover"
-          className="block rounded-md drop-shadow-lg/30 lg:rounded-lg lg:drop-shadow-xl/30"
+          className="-z-10 block rounded-md object-cover drop-shadow-lg/30 lg:rounded-lg lg:drop-shadow-xl/30"
         />
       </div>
       <figcaption className="text-center text-xs text-zinc-600 dark:text-zinc-400">
