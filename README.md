@@ -1,3 +1,3 @@
 # Jimbobbyjimbo
 
-## The website for James Beston
+Writing into the void...
