@@ -11,6 +11,7 @@ export async function ArticleFrame({ params }: { params: Promise<{ slug: string 
 
   const { Content, frontmatter } = article;
   const { default: image } = await import(`@/markdown/articles/${slug}/${frontmatter.hero}`);
+  const credit = frontmatter.credit ?? null;
   return (
     <main className="mx-4 min-h-full max-w-7xl lg:mx-6 xl:mx-auto">
       <div className="mt-4 space-y-6 lg:mt-8 lg:space-y-8">
@@ -25,9 +26,29 @@ export async function ArticleFrame({ params }: { params: Promise<{ slug: string 
           </div>
           <div className="w-41 -translate-x-41 border-b-2 border-zinc-600 transition-all duration-500 ease-out group-hover:translate-x-0 group-hover:border-zinc-800 dark:border-zinc-400 dark:group-hover:border-zinc-100" />
         </Link>
-        <div className="relative -z-10">
-          <Image src={image} alt={frontmatter.alt} width={1280} height={854} />
-        </div>
+        <figure className="relative">
+          <Image
+            src={image}
+            alt={frontmatter.alt}
+            width={1280}
+            height={854}
+            loading="eager"
+            className="-z-10"
+          />
+          {credit && (
+            <figcaption className="z-10 mt-2 flex h-10 items-center justify-center gap-x-2 divide-x divide-zinc-400 text-center font-mono text-xs font-medium text-zinc-600 dark:divide-zinc-600 dark:text-zinc-400">
+              <Link href={credit.artistUrl ?? '#'} className="pr-2">
+                {credit.artist}
+              </Link>
+
+              <Link href={credit.titleUrl} className="pr-2">
+                {credit.title}
+              </Link>
+
+              <Link href={credit.licenceUrl ?? '#'}>{credit.licence}</Link>
+            </figcaption>
+          )}
+        </figure>
         <Content />
       </div>
     </main>
